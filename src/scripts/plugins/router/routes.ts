@@ -6,12 +6,16 @@ import TheGamePage from "../../../components/views/TheGamePage.vue";
 import TheUpdatesPage from "../../../components/views/TheUpdatesPage.vue";
 import TheDemoPage from "../../../components/views/TheDemoPage.vue"
 import The404Page from "../../../components/views/The404Page.vue";
+import type { RouteLocation } from "vue-router";
 
 export const routes = [
     { path: "/", component: TheHomePage, name: "home" },
     { path: "/about", component: TheAboutPage, name: "about" },
     { path: "/:type", component: TheGamesPage, name: "games" },
     { path: "/:type", component: TheGamesPage, name: "puzzles" },
+    // /games/<game> (with or without a trailing slash) is the game's top-level
+    // page: send it to the variants list, so the short URL works too.
+    { path: "/:type/:gameId", redirect: (to: RouteLocation) => ({ name: "variants", params: to.params }) },
     { path: "/:type/:gameId/variants", component: TheVariantsPage, name: "variants" },
     { path: "/:type/:gameId/variants/:variantId", component: TheGamePage, name: "game" },
     { path: "/:type/:gameId/variants/:variantId/:initialPosition", component: TheGamePage, name: "init" },
