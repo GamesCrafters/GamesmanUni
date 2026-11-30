@@ -51,6 +51,7 @@ export const gameTags: Record<string, { style: string[]; solveType: string[]; mi
     "adugo":          { style: ["Chasing", "Partisan"],                 solveType: ["Remoteness"],              misc: [] },
     "allqueenschess": { style: ["Chasing", "Partisan"],                 solveType: ["Remoteness"],              misc: [] },
     "baghchal":       { style: ["Chasing", "Partisan"],                 solveType: ["Remoteness"],              misc: [] },
+    "bug":            { style: ["Blocking", "Partisan"],                 solveType: ["Remoteness"],              misc: [] },
     "beeline":        { style: ["Connection", "Partisan"],              solveType: ["Remoteness"],              misc: [] },
     "change":         { style: ["Partisan"],                            solveType: ["Remoteness"],              misc: [] }, // TODO: tag
     "chess":          { style: ["Chasing", "Partisan"],                 solveType: ["Unsolved"],                misc: [] },
