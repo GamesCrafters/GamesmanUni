@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img"><title>Player 1 shrimp</title><circle cx="50" cy="50" r="46" fill="#fffdf7" stroke="#2563eb" stroke-width="4"/><path d="M73 25C53 10 23 24 23 48c0 25 26 38 46 24L58 59c-11 9-22 0-19-12 2-10 15-14 23-9Z" fill="#2563eb"/>
+ <path d="M62 69 77 64 82 78 67 81Z" fill="#2563eb"/>
+ <path d="M32 35 42 42 M25 48 38 49 M29 62 41 58 M40 73 47 63" stroke="#fffdf7" stroke-width="3"/>
+ <circle cx="59" cy="28" r="3.5" fill="#182c3d"/>
+ <path d="M65 24q12-15 19-5 M68 29q16-6 17 2 M42 59l-5 18 M50 62l-1 17" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/></svg>
