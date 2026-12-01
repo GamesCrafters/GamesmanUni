@@ -82,6 +82,7 @@ export const gameTags: Record<string, { style: string[]; solveType: string[]; mi
     "jenga":          { style: ["Impartial"],                           solveType: ["Remoteness"],              misc: [] }, // TODO: tag
     "joust":          { style: ["Blocking", "Partisan"],                solveType: ["Remoteness"],              misc: [] },
     "kaooa":          { style: ["Chasing", "Partisan"],                 solveType: ["Remoteness"],              misc: [] },
+    "kaninariebi":    { style: ["Partisan"],                           solveType: ["Remoteness"],              misc: [] },
     "konane":         { style: ["Blocking", "Partisan"],                solveType: ["Remoteness"],              misc: [] },
     "legrec":         { style: ["Partisan"],                            solveType: ["Remoteness"],              misc: [] }, // TODO: tag
     "lewthwaitesgame":{ style: ["Blocking", "Rearranger", "Partisan"],  solveType: ["Remoteness"],              misc: [] },
