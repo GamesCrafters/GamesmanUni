@@ -691,10 +691,6 @@
             flex-wrap: nowrap;
             justify-content: center;
 
-            >* {
-                flex: 1 1 auto;
-            }
-
             >#left-y-axis-label {
                 flex: 0 0 auto;
                 text-align: center;
@@ -704,6 +700,8 @@
             >#chart {
                 flex: 1 1 0;
                 min-width: 0;
+                width: 100%;
+                height: auto;
 
                 >.player-winning-direction,
                 >.left-player-winning-direction,
