@@ -6,7 +6,8 @@ export * from "./types";
 export const defaultDataSource = "https://raw.githubusercontent.com/GamesCrafters/GamesCraftersStatus/data";
 export const knownSchemaVersion = 1;
 export const staleAfterMs = 12 * 60 * 60 * 1000;
-export const refreshEveryMs = 60 * 1000;
+// raw.githubusercontent.com caches files for 5 minutes, so refreshing more often re-downloads the same data.
+export const refreshEveryMs = 5 * 60 * 1000;
 
 // Where to read current.json and daily.json from. During development only, `?data=<url>` on the
 // page (or VITE_STATUS_DATA_URL) points it at local fixtures; production builds always use GitHub.
@@ -41,11 +42,6 @@ export const loadStatus = async (dataSource: string) => {
         return undefined;
     }
 };
-
-// The locale used for dates, times and numbers. Uni's "hi" strings are English placeholders (as in
-// the header), so format in English too until they are translated; otherwise "Last checked" would
-// be followed by Hindi script.
-export const formattingLocale = (locale: string) => (locale === "hi" ? "en-US" : locale);
 
 // Days are UTC calendar days, written YYYY-MM-DD, like the keys in daily.json.
 export const utcDayKey = (time: number) => new Date(time).toISOString().slice(0, 10);

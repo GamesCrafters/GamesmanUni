@@ -9,14 +9,14 @@
                     >{{ chosenName }} <span v-if="isAll" class="muted">{{ t("legendNote") }}</span></span
                 >
                 <span v-if="!isAll" class="card-now"
-                    ><strong>{{ formatLatency(chosenLatency, fmtLocale) }}</strong> {{ t("now") }}</span
+                    ><strong>{{ formatLatency(chosenLatency, locale) }}</strong> {{ t("now") }}</span
                 >
             </div>
             <ul v-if="isAll" class="legend">
                 <li v-for="line in lines" :key="line.id">
                     <span class="swatch" :style="{ backgroundColor: line.color }" aria-hidden="true"></span>
                     <span class="legend-name">{{ line.name }}</span>
-                    <span class="legend-now">{{ formatLatency(line.latencyMs, fmtLocale) }}</span>
+                    <span class="legend-now">{{ formatLatency(line.latencyMs, locale) }}</span>
                 </li>
             </ul>
             <div ref="frame" class="frame">
@@ -24,13 +24,13 @@
                     <g class="grid">
                         <template v-for="tick in ticks" :key="tick">
                             <line :x1="plotLeft" :x2="width - plotRight" :y1="y(tick)" :y2="y(tick)" />
-                            <text :x="plotLeft - 6" :y="y(tick)" text-anchor="end" dominant-baseline="middle">{{ formatLatency(tick, fmtLocale) }}</text>
+                            <text :x="plotLeft - 6" :y="y(tick)" text-anchor="end" dominant-baseline="middle">{{ formatLatency(tick, locale) }}</text>
                         </template>
                     </g>
                     <line v-if="showThreshold" class="threshold" :x1="plotLeft" :x2="width - plotRight" :y1="y(degradedMs)" :y2="y(degradedMs)" />
                     <text v-if="showThreshold" class="threshold-label" :x="width - plotRight" :y="y(degradedMs) - 4" text-anchor="end">{{ t("degradedLine") }}</text>
-                    <text class="axis" :x="plotLeft" :y="height - 4" text-anchor="start">{{ dayKeys[0] }}</text>
-                    <text class="axis" :x="width - plotRight" :y="height - 4" text-anchor="end">{{ dayKeys[dayKeys.length - 1] }}</text>
+                    <text class="axis" :x="plotLeft" :y="height - 4" text-anchor="start">{{ formatShortDay(dayKeys[0], locale) }}</text>
+                    <text class="axis" :x="width - plotRight" :y="height - 4" text-anchor="end">{{ formatShortDay(dayKeys[dayKeys.length - 1], locale) }}</text>
                     <g v-for="line in lines" :key="line.id" :style="{ '--line-color': line.color }">
                         <polyline v-for="(segment, i) in line.segments" :key="'s' + i" class="line" :points="segment.map((p) => `${p.x},${p.y}`).join(' ')" />
                         <circle v-for="(p, i) in line.singles" :key="'p' + i" class="single" :cx="p.x" :cy="p.y" r="3" />
@@ -61,7 +61,7 @@
 <script lang="ts" setup>
     import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
     import { useI18n } from "vue-i18n";
-    import { Day, formatLatency, formatShortDay, hasData, formattingLocale } from "../../../scripts/apis/status";
+    import { Day, formatLatency, formatShortDay, hasData } from "../../../scripts/apis/status";
 
     const props = defineProps<{
         options: Array<{ id: string; name: string; latencyMs: number | null }>;
@@ -70,7 +70,6 @@
     }>();
 
     const { t, locale } = useI18n();
-    const fmtLocale = computed(() => formattingLocale(locale.value));
     const degradedMs = 30000;
     const tickValues = [10, 30, 100, 300, 1000, 3000, 10000, 30000, 60000];
     const height = 220;
@@ -168,8 +167,8 @@
         const rows = shown.value
             .map((line) => ({ id: line.id, name: line.name, color: line.color, ms: p95Of(line.id, key) }))
             .sort((a, b) => (b.ms ?? -1) - (a.ms ?? -1))
-            .map((row) => ({ ...row, value: row.ms === undefined ? t("noValue") : formatLatency(row.ms, fmtLocale.value) }));
-        return { date: formatShortDay(key, fmtLocale.value), rows };
+            .map((row) => ({ ...row, value: row.ms === undefined ? t("noValue") : formatLatency(row.ms, locale.value) }));
+        return { date: formatShortDay(key, locale.value), rows };
     });
 
     const selectedX = computed(() => (selected.value === undefined || selected.value >= props.dayKeys.length ? undefined : x(selected.value)));
@@ -184,9 +183,9 @@
 
     const describeDay = (key: string) => {
         const day = chosenDays.value?.[key];
-        const date = formatShortDay(key, fmtLocale.value);
+        const date = formatShortDay(key, locale.value);
         if (isAll.value || p95Of(chosen.value, key) === undefined || !day) return t("dayNoData", { date });
-        return t("dayDetail", { date, p95: formatLatency(day.p95LatencyMs, fmtLocale.value), average: formatLatency(day.avgLatencyMs, fmtLocale.value) });
+        return t("dayDetail", { date, p95: formatLatency(day.p95LatencyMs, locale.value), average: formatLatency(day.avgLatencyMs, locale.value) });
     };
 
     const onPointer = (event: PointerEvent) => {
@@ -419,17 +418,17 @@
         "dayDetail": "{date} · p95 {p95}, promedio {average}"
     },
     "hi": {
-        "legendNote": "(latest check)",
-        "all": "All",
-        "allName": "All components",
-        "chartLabelAll": "Daily 95th percentile latency of all components for the last {count} days, one line each. Use the arrow keys to read each day.",
-        "noValue": "no data",
-        "now": "now",
-        "chooseComponent": "Component to show",
-        "chartLabel": "Daily 95th percentile latency of {name} for the last {count} days. Use the arrow keys to read each day.",
-        "degradedLine": "degraded above 30 s",
-        "dayNoData": "{date} · no data",
-        "dayDetail": "{date} · p95 {p95}, average {average}"
+        "legendNote": "(सबसे हाल की जाँच)",
+        "all": "सभी",
+        "allName": "सभी घटक",
+        "chartLabelAll": "पिछले {count} दिनों में सभी घटकों का दैनिक 95वाँ पर्सेंटाइल प्रतिक्रिया समय, हर घटक की एक रेखा। हर दिन पढ़ने के लिए तीर कुंजियों का उपयोग करें।",
+        "noValue": "कोई डेटा नहीं",
+        "now": "अभी",
+        "chooseComponent": "दिखाने के लिए घटक",
+        "chartLabel": "पिछले {count} दिनों में {name} का दैनिक 95वाँ पर्सेंटाइल प्रतिक्रिया समय। हर दिन पढ़ने के लिए तीर कुंजियों का उपयोग करें।",
+        "degradedLine": "30 s से ऊपर धीमा",
+        "dayNoData": "{date} · कोई डेटा नहीं",
+        "dayDetail": "{date} · p95 {p95}, औसत {average}"
     }
 }
 </i18n>

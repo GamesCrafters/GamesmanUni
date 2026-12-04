@@ -4,7 +4,7 @@
             <div id="eyebrow">
                 <h2 id="title">{{ t("title") }}</h2>
                 <p v-if="data" class="checked">
-                    {{ t("lastChecked") }} <time :datetime="data.current.updatedAt" :title="formatUtc(data.current.updatedAt)">{{ formatRelative(data.current.updatedAt, now, fmtLocale) }}</time>
+                    {{ t("lastChecked") }} <time :datetime="data.current.updatedAt" :title="formatUtc(data.current.updatedAt)">{{ formatRelative(data.current.updatedAt, now, locale) }}</time>
                 </p>
             </div>
             <div v-if="data" id="banner" role="status">
@@ -74,7 +74,7 @@
 <script lang="ts" setup>
     import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref } from "vue";
     import { useI18n } from "vue-i18n";
-    import { formatRelative, formatUtc, getDataSource, knownSchemaVersion, lastDayKeys, loadStatus, refreshEveryMs, staleAfterMs, StatusData, formattingLocale } from "../../../scripts/apis/status";
+    import { formatRelative, formatUtc, getDataSource, knownSchemaVersion, lastDayKeys, loadStatus, refreshEveryMs, staleAfterMs, StatusData } from "../../../scripts/apis/status";
     import AppStatusComponent from "./AppStatusComponent.vue";
     import AppStatusLatencyChart from "./AppStatusLatencyChart.vue";
 
@@ -83,7 +83,6 @@
     const AppStatusDevScenarios = import.meta.env.DEV ? defineAsyncComponent(() => import("./AppStatusDevScenarios.vue")) : undefined;
 
     const { t, te, locale } = useI18n();
-    const fmtLocale = computed(() => formattingLocale(locale.value));
     const repoUrl = "https://github.com/GamesCrafters/GamesCraftersStatus";
     const fallbackUrl = "https://naheejeong.github.io/gamescrafters-status-backup/";
     const dataSource = getDataSource();
@@ -118,7 +117,7 @@
         failed.value = !result;
     };
 
-    // Refresh every minute while the page is visible; pause while it is hidden and catch up when it
+    // Refresh every 5 minutes while the page is visible; pause while it is hidden and catch up when it
     // comes back. The clock ticks separately so "3 min ago" and the stale check stay current.
     let refreshTimer: number | undefined;
     let clockTimer: number | undefined;
@@ -447,9 +446,9 @@
 {
     "en-US": {
         "title": "System status",
-        "note": "This page shows the live status of GamesCrafters services, checked automatically throughout the day. Times are in UTC.",
+        "note": "This page shows the status of GamesCrafters services, checked automatically throughout the day. Times are in UTC.",
         "loading": "Loading status…",
-        "loadFailed": "Couldn't load status. Trying again every minute.",
+        "loadFailed": "Couldn't load status. Trying again every 5 minutes.",
         "overall": { "ok": "All systems operational", "degraded": "Some systems degraded", "down": "Partial outage", "major": "Major outage" },
         "lastChecked": "Last checked",
         "stale": "Status data may be stale: no check has completed in over 12 hours.",
@@ -466,9 +465,9 @@
     },
     "zh": {
         "title": "系统状态",
-        "note": "本页显示 GamesCrafters 各项服务的实时状态，全天自动检查。时间为 UTC。",
+        "note": "本页显示 GamesCrafters 各项服务的状态，全天自动检查。时间为 UTC。",
         "loading": "正在加载状态…",
-        "loadFailed": "无法加载状态。每分钟重试一次。",
+        "loadFailed": "无法加载状态。每 5 分钟重试一次。",
         "overall": { "ok": "所有系统运行正常", "degraded": "部分系统运行缓慢", "down": "部分系统故障", "major": "重大故障" },
         "lastChecked": "上次检查",
         "stale": "状态数据可能已过时：超过 12 小时没有完成检查。",
@@ -485,9 +484,9 @@
     },
     "es": {
         "title": "Estado del sistema",
-        "note": "Esta página muestra el estado en vivo de los servicios de GamesCrafters, comprobado automáticamente a lo largo del día. Las horas están en UTC.",
+        "note": "Esta página muestra el estado de los servicios de GamesCrafters, comprobado automáticamente a lo largo del día. Las horas están en UTC.",
         "loading": "Cargando estado…",
-        "loadFailed": "No se pudo cargar el estado. Se reintenta cada minuto.",
+        "loadFailed": "No se pudo cargar el estado. Se reintenta cada 5 minutos.",
         "overall": { "ok": "Todos los sistemas operativos", "degraded": "Algunos sistemas lentos", "down": "Interrupción parcial", "major": "Interrupción grave" },
         "lastChecked": "Última comprobación",
         "stale": "Los datos de estado pueden estar desactualizados: no se ha completado ninguna comprobación en más de 12 horas.",
@@ -503,23 +502,23 @@
         "repo": "Cómo funciona"
     },
     "hi": {
-        "title": "System status",
-        "note": "This page shows the live status of GamesCrafters services, checked automatically throughout the day. Times are in UTC.",
-        "loading": "Loading status…",
-        "loadFailed": "Couldn't load status. Trying again every minute.",
-        "overall": { "ok": "All systems operational", "degraded": "Some systems degraded", "down": "Partial outage", "major": "Major outage" },
-        "lastChecked": "Last checked",
-        "stale": "Status data may be stale: no check has completed in over 12 hours.",
-        "refreshFailed": "Couldn't refresh status. Showing the last data received.",
-        "newerSchema": "The status data is newer than this page. Some details may be missing.",
-        "groups": { "website": "Website", "api": "API", "solvers": "Solvers" },
-        "components": { "api": "Universal Web API", "instructions": "Game instructions" },
-        "latency": "Latency",
-        "latencyKind": "(daily p95)",
-        "helpLabel": "What is p95?",
-        "helpText": "Each point is one day’s p95: 95% of that day’s checks responded at least this fast, so it shows how slow a slow check gets. “now” is the latest single check.",
-        "fallback": "Backup status page",
-        "repo": "How this works"
+        "title": "सिस्टम की स्थिति",
+        "note": "यह पृष्ठ GamesCrafters सेवाओं की स्थिति दिखाता है, जिसकी जाँच दिन भर अपने-आप होती रहती है। समय UTC में हैं।",
+        "loading": "स्थिति लोड हो रही है…",
+        "loadFailed": "स्थिति लोड नहीं हो सकी। हर 5 मिनट में फिर से कोशिश की जा रही है।",
+        "overall": { "ok": "सभी सिस्टम चालू हैं", "degraded": "कुछ सिस्टम धीमे हैं", "down": "आंशिक रुकावट", "major": "बड़ी रुकावट" },
+        "lastChecked": "पिछली जाँच",
+        "stale": "स्थिति का डेटा पुराना हो सकता है: 12 घंटे से अधिक समय से कोई जाँच पूरी नहीं हुई है।",
+        "refreshFailed": "स्थिति रीफ़्रेश नहीं हो सकी। पिछली बार मिला डेटा दिखाया जा रहा है।",
+        "newerSchema": "स्थिति का डेटा इस पृष्ठ से नया है। कुछ विवरण छूट सकते हैं।",
+        "groups": { "website": "वेबसाइट", "api": "API", "solvers": "सॉल्वर" },
+        "components": { "api": "यूनिवर्सल वेब API", "instructions": "खेल के निर्देश" },
+        "latency": "प्रतिक्रिया समय",
+        "latencyKind": "(दैनिक p95)",
+        "helpLabel": "p95 क्या है?",
+        "helpText": "हर बिंदु एक दिन का p95 है: उस दिन की 95% जाँचों का जवाब कम से कम इतनी तेज़ी से आया, इसलिए यह दिखाता है कि धीमी जाँच कितनी धीमी होती है। “अभी” सबसे हाल की एक जाँच है।",
+        "fallback": "बैकअप स्थिति पृष्ठ",
+        "repo": "यह कैसे काम करता है"
     }
 }
 </i18n>

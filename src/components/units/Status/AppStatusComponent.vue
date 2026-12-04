@@ -40,12 +40,12 @@
                 <div>
                     <dt>{{ t("statusLabel") }}</dt>
                     <dd>
-                        {{ t(`status.${component.status}`) }} {{ t("since") }} <time :datetime="component.since" :title="formatUtc(component.since)">{{ formatRelative(component.since, now, fmtLocale) }}</time>
+                        {{ t(`status.${component.status}`) }} {{ t("since") }} <time :datetime="component.since" :title="formatUtc(component.since)">{{ formatRelative(component.since, now, locale) }}</time>
                     </dd>
                 </div>
                 <div>
                     <dt>{{ t("latencyNow") }}</dt>
-                    <dd>{{ formatLatency(component.latencyMs, fmtLocale) }}</dd>
+                    <dd>{{ formatLatency(component.latencyMs, locale) }}</dd>
                 </div>
                 <div>
                     <dt>{{ t("lastChecked") }}</dt>
@@ -69,7 +69,7 @@
 <script lang="ts" setup>
     import { computed, ref, watch } from "vue";
     import { useI18n } from "vue-i18n";
-    import { Component, Day, dayStatus, formatLatency, formatPercent, formatRelative, formatShortDay, formatUtc, hasData, uptimeRatio, formattingLocale } from "../../../scripts/apis/status";
+    import { Component, Day, dayStatus, formatLatency, formatPercent, formatRelative, formatShortDay, formatUtc, hasData, uptimeRatio } from "../../../scripts/apis/status";
 
     const props = defineProps<{
         id: string;
@@ -83,7 +83,6 @@
     const emit = defineEmits<{ (event: "toggle"): void }>();
 
     const { t, locale } = useI18n();
-    const fmtLocale = computed(() => formattingLocale(locale.value));
     const slotWidth = 10;
     const gapWidth = 3;
     const barHeight = 40;
@@ -93,17 +92,17 @@
     const uptimeText = computed(() => {
         const ratio = uptimeRatio(props.dayKeys.map((key) => props.days?.[key]));
         if (ratio === undefined) return t("noUptime");
-        return t("uptime", { percent: formatPercent(ratio, fmtLocale.value) });
+        return t("uptime", { percent: formatPercent(ratio, locale.value) });
     });
 
     // Two short lines: "Oct 17 · 95.83% uptime", then "24 checks · 23 ok, 1 down". Zero counts are left out.
     const describeDay = (key: string) => {
         const day = props.days?.[key];
-        const date = formatShortDay(key, fmtLocale.value);
+        const date = formatShortDay(key, locale.value);
         if (!hasData(day)) return { date, uptime: "", detail: t("dayNoData") };
         const counts = (["ok", "degraded", "down"] as const).filter((status) => day[status] > 0).map((status) => t(`count.${status}`, { n: day[status] }));
         const checks = t("checks", { n: day.checks }, day.checks);
-        return { date, uptime: t("dayUptime", { percent: formatPercent((day.ok + day.degraded) / day.checks, fmtLocale.value) }), detail: t("dayCounts", { checks, counts: counts.join(t("countSeparator")) }) };
+        return { date, uptime: t("dayUptime", { percent: formatPercent((day.ok + day.degraded) / day.checks, locale.value) }), detail: t("dayCounts", { checks, counts: counts.join(t("countSeparator")) }) };
     };
     const selectedDay = computed(() => {
         const key = selected.value === undefined ? undefined : props.dayKeys[selected.value];
@@ -414,24 +413,24 @@
         "noFailures": "Ninguno registrado"
     },
     "hi": {
-        "status": { "ok": "Operational", "degraded": "Degraded", "down": "Down" },
-        "since": "since",
-        "statusLabel": "Status",
-        "barsLabel": "Daily status of {name} for the last {count} days. Use the arrow keys to read each day.",
-        "daysAgo": "{count} days ago",
-        "today": "Today",
-        "uptime": "{percent} uptime",
-        "noUptime": "No data yet",
-        "dayNoData": "no data",
-        "dayUptime": "{percent} uptime",
+        "status": { "ok": "चालू", "degraded": "धीमा", "down": "बंद" },
+        "since": "· कब से:",
+        "statusLabel": "स्थिति",
+        "barsLabel": "पिछले {count} दिनों में {name} की दैनिक स्थिति। हर दिन पढ़ने के लिए तीर कुंजियों का उपयोग करें।",
+        "daysAgo": "{count} दिन पहले",
+        "today": "आज",
+        "uptime": "{percent} अपटाइम",
+        "noUptime": "अभी कोई डेटा नहीं",
+        "dayNoData": "कोई डेटा नहीं",
+        "dayUptime": "{percent} अपटाइम",
         "dayCounts": "{checks} · {counts}",
-        "count": { "ok": "{n} ok", "degraded": "{n} degraded", "down": "{n} down" },
+        "count": { "ok": "{n} चालू", "degraded": "{n} धीमे", "down": "{n} बंद" },
         "countSeparator": ", ",
-        "checks": "{n} check | {n} checks",
-        "latencyNow": "Latency now",
-        "lastChecked": "Last checked",
-        "lastFailure": "Last failure",
-        "noFailures": "None recorded"
+        "checks": "{n} जाँच | {n} जाँचें",
+        "latencyNow": "अभी का प्रतिक्रिया समय",
+        "lastChecked": "पिछली जाँच",
+        "lastFailure": "पिछली विफलता",
+        "noFailures": "कोई दर्ज नहीं"
     }
 }
 </i18n>
