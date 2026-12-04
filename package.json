@@ -1,13 +1,13 @@
 {
     "dependencies": {
-        "axios": "1.7.4",
+        "axios": "1.22.0",
         "gsap": "^3.11.3",
-        "lodash": "4.17.21",
+        "lodash": "4.18.1",
         "markdown-it-link-attributes": "4.0.0",
         "vue": "3.2.37",
         "vue-axios": "3.4.1",
         "vue-class-component": "8.0.0-rc.1",
-        "vue-i18n": "9.1.10",
+        "vue-i18n": "9.14.5",
         "vue-meta": "3.0.0-alpha.10",
         "vue-router": "4.0.16",
         "vue-slider-component": "4.1.0-beta.0",
@@ -48,5 +48,5 @@
         "preview:https": "serve dist",
         "reinstall": "rm -rf node_modules; yarn; vue-tsc --noEmit"
     },
-    "version": "5.1.12"
+    "version": "5.1.14"
 }
