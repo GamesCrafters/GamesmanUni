@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg id="MoveButtonSVG" viewBox="0 0 1 1" xmlns="http://www.w3.org/2000/svg">
+<!-- Move Value dot: small and muted. The transparent square makes the whole cell clickable. -->
+
+<rect x="0.035" y="0.035" width="0.93" height="0.93" fill="#fff" fill-opacity="0" stroke="none" pointer-events="all"/>
+<circle cx="0.5" cy="0.5" r="0.045" fill-opacity="0.5" stroke="none"/>
+</svg>
