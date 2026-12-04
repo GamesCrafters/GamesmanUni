@@ -84,7 +84,7 @@
 
     const { t, te, locale } = useI18n();
     const repoUrl = "https://github.com/GamesCrafters/GamesCraftersStatus";
-    const fallbackUrl = "https://naheejeong.github.io/gamescrafters-status-backup/";
+    const fallbackUrl = "https://gamescrafters.github.io/GamesCraftersStatus/";
     const dataSource = getDataSource();
 
     const data = ref<StatusData>();
