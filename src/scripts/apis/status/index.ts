@@ -5,7 +5,7 @@ export * from "./types";
 
 export const defaultDataSource = "https://raw.githubusercontent.com/GamesCrafters/GamesCraftersStatus/data";
 export const knownSchemaVersion = 1;
-export const staleAfterMs = 5 * 60 * 60 * 1000;
+export const staleAfterMs = 12 * 60 * 60 * 1000;
 export const refreshEveryMs = 60 * 1000;
 
 // Where to read current.json and daily.json from. During development only, `?data=<url>` on the
