@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50">
+  <rect width="50" height="50" fill="#DDDDDD"/>
+  <path d="M10 0h10v10H10z M30 0h10v10H30z
+           M0 10h10v10H0z M20 10h10v10H20z M40 10h10v10H40z
+           M10 20h10v10H10z M30 20h10v10H30z
+           M0 30h10v10H0z M20 30h10v10H20z M40 30h10v10H40z
+           M10 40h10v10H10z M30 40h10v10H30z"
+        fill="#888888"/>
+  <rect width="50" height="10" fill="#E05555" fill-opacity="0.25"/>
+  <rect y="40" width="50" height="10" fill="#3344DD" fill-opacity="0.25"/>
+  <rect x="0.25" y="0.25" width="49.5" height="49.5"
+        fill="none" stroke="#555555" stroke-width="0.5"/>
+</svg>
