@@ -1,7 +1,7 @@
 <template>
     <div id="app-game-body-header-title" :class="{ breakthrough: gameId === 'breakthrough' }">
         <span class="title-name">{{ gameName }}</span>
-        <span class="title-variant">({{ variantName }})</span>
+        <span class="title-variant">({{ variantName }}<template v-if="randomBoard"> · Board {{ randomBoard }}</template>)</span>
     </div>
 </template>
 
@@ -14,6 +14,12 @@
     const variantId = computed(() => store.getters.currentVariantId);
     const gameName = computed(() => (store.getters.game(gameId.value) ? store.getters.game(gameId.value).name : ""));
     const variantName = computed(() => (store.getters.game(gameId.value) && store.getters.variant(gameId.value, variantId.value) ? store.getters.variant(gameId.value, variantId.value).name : ""));
+    // Fjords "Random" positions look like "<board>:<position>"; board N is built from seed "randomN".
+    const randomBoard = computed(() => {
+        if (gameId.value !== "fjords" || variantId.value !== "random") return "";
+        const [board, rest] = (store.getters.currentPosition || "").split(":");
+        return rest !== undefined ? board : "";
+    });
 </script>
 
 <style lang="scss" scoped>

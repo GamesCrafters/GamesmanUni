@@ -1,6 +1,7 @@
 <template>
     <div id="app-game-body">
         <AppGameBodyHeader />
+        <AppGameBodyFjordsBoardPicker />
         <AppGameBodyStatistics />
         <AppGameBodyBoard />
     </div>
@@ -8,6 +9,7 @@
 
 <script lang="ts" setup>
     import AppGameBodyHeader from "./AppGameBodyHeader.vue";
+    import AppGameBodyFjordsBoardPicker from "./AppGameBodyFjordsBoardPicker.vue";
     import AppGameBodyStatistics from "./AppGameBodyStatistics.vue";
     import AppGameBodyBoard from "./AppGameBodyBoard.vue";
 </script>
