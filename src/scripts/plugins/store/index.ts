@@ -228,7 +228,8 @@ const getters: Vuex.GetterTree<State, State> & Getters = {
         state.app.preferences.volume,
     supportsWinBy: (state: State) =>
         (gameId: string) => 
-            state.app.games[gameId].supportsWinBy,
+            state.app.games[gameId].supportsWinBy &&
+            (gameId !== state.app.currentMatch.gameId || Number.isFinite(state.app.currentMatch.round.position.winby)),
     currentWinBy: (state: State) =>
         state.app.currentMatch.round.position.winby,
     maximumWinBy: (state: State) =>

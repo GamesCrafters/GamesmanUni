@@ -120,12 +120,17 @@ export const initiateMatch = async (app: Types.App, payload: {
     const updatedApp = await loadPosition(app, { ...payload, position: startPosition });
     if (!updatedApp) return undefined;
 
+    // A game can mix margin-scored and remoteness-only variants.
+    const supportsWinBy = game.supportsWinBy && Number.isFinite(game.variants[payload.variantId].positions[startPosition].winby);
+
     // Removes non-legal VVH views from the active VVH views.
-    if (!game.supportsWinBy && app.activeVVHViews.some(VVHView => VVHView.name === "Win By")) app.activeVVHViews.splice(app.activeVVHViews.findIndex(VVHView => VVHView.name === "Win By"), 1).push({name: "", viewOptions: {togglePreferences: false, toggleScrolling: false, toggleGuides: true }});
+    if (!supportsWinBy && app.activeVVHViews.some(VVHView => VVHView.name === "Win By")) app.activeVVHViews.splice(app.activeVVHViews.findIndex(VVHView => VVHView.name === "Win By"), 1).push({name: "", viewOptions: {togglePreferences: false, toggleScrolling: false, toggleGuides: true }});
     if (game.type === "onePlayer" && app.activeVVHViews.some(VVHView => VVHView.name === "Draw Level")) app.activeVVHViews.splice(app.activeVVHViews.findIndex(VVHView => VVHView.name === "Draw Level"), 1).push({name: "", viewOptions: {togglePreferences: false, toggleScrolling: false, toggleGuides: true }});
     
     // Replaces non-legal CPUs Strategies from the active CPUs Strategies.
-    if (!game.supportsWinBy && app.CPUsStrategies.includes("Win By")) app.CPUsStrategies[app.CPUsStrategies.indexOf("Win By")] = "Remoteness";
+    if (!supportsWinBy) {
+        app.CPUsStrategies = app.CPUsStrategies.map(strategy => strategy === "Win By" ? "Remoteness" : strategy);
+    }
     
     app.currentMatch.gameTheme = variant.imageAutoGUIData ? variant.imageAutoGUIData.defaultTheme : "";
     app.currentMatch.startPosition = startPosition;
