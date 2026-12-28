@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
+  <title>5 by 6 Othello</title>
+  <rect x=".15" y=".15" width="59.7" height="49.7" fill="#23855a" stroke="#10382b" stroke-width=".3"/>
+  <path d="M10 0V50 M20 0V50 M30 0V50 M40 0V50 M50 0V50 M0 10H60 M0 20H60 M0 30H60 M0 40H60" stroke="#10382b" stroke-width=".23"/>
+</svg>
