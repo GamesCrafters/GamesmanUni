@@ -53,6 +53,7 @@ export const gameTags: Record<string, { style: string[]; solveType: string[]; mi
     "allqueenschess": { style: ["Chasing", "Partisan"],                 solveType: ["Remoteness"],              misc: [] },
     "baghchal":       { style: ["Chasing", "Partisan"],                 solveType: ["Remoteness"],              misc: [] },
     "beeline":        { style: ["Connection", "Partisan"],              solveType: ["Remoteness"],              misc: [] },
+    "boop":           { style: ["Connection", "Dartboard", "Partisan"], solveType: ["Remoteness"],              misc: [] },
     "breakthrough":   { style: ["Rearranger", "Partisan"],              solveType: ["Remoteness"],              misc: [] },
     "bug":            { style: ["Blocking", "Partisan"],                solveType: ["Remoteness"],              misc: [] },
     "change":         { style: ["Partisan"],                            solveType: ["Remoteness"],              misc: [] }, // TODO: tag
@@ -60,6 +61,7 @@ export const gameTags: Record<string, { style: string[]; solveType: string[]; mi
     "chinesecheckers":{ style: ["Rearranger", "Partisan"],              solveType: ["Remoteness"],              misc: [] },
     "chopsticks":     { style: ["Partisan"],                            solveType: ["Remoteness"],              misc: ["Educational"] },
     "chungtoi":       { style: ["Rearranger", "Partisan"],              solveType: ["Remoteness"],              misc: [] },
+    "clusterfuss":    { style: ["Rearranger", "Partisan"],              solveType: ["Remoteness"],              misc: [] },
     "connect4twist":  { style: ["Connection", "Dartboard", "Partisan"], solveType: ["Remoteness"],              misc: [] },
     "dawsonschess":   { style: ["Impartial"],                           solveType: ["Mex"],                     misc: [] },
     "dinododgem":     { style: ["Chasing", "Partisan"],                 solveType: ["Remoteness"],              misc: [] },
@@ -72,11 +74,13 @@ export const gameTags: Record<string, { style: string[]; solveType: string[]; mi
     "euclidsgame":    { style: ["Impartial"],                           solveType: ["Remoteness"],              misc: ["Educational"] },
     "expantix":       { style: ["Connection", "Partisan"],              solveType: ["Remoteness", "Mex"],       misc: [] },
     "fivefieldkono":  { style: ["Rearranger", "Partisan"],              solveType: ["Remoteness"],              misc: [] },
+    "fjords":         { style: ["Blocking", "Dartboard", "Partisan"],   solveType: ["Remoteness"],              misc: [] },
     "forestfox":      { style: ["Chasing", "Partisan"],                 solveType: ["Remoteness"],              misc: [] },
     "fourfieldkono":  { style: ["Rearranger", "Partisan"],              solveType: ["Remoteness"],              misc: [] },
     "foxandhounds":   { style: ["Chasing", "Partisan"],                 solveType: ["Remoteness"],              misc: [] },
     "ghost":          { style: ["Partisan"],                            solveType: ["Remoteness"],              misc: [] }, // TODO: tag
     "gobbletgobblers":{ style: ["Dartboard", "Partisan"],               solveType: ["Remoteness"],              misc: [] },
+    "hadron":         { style: ["Blocking", "Dartboard", "Partisan"],   solveType: ["Remoteness"],              misc: [] },
     "hexapawn":       { style: ["Blocking", "Partisan"],                solveType: ["Remoteness"],              misc: ["Educational"] },
     "horses":         { style: ["Rearranger", "Partisan"],              solveType: ["Remoteness"],              misc: [] }, // TODO: tag
     "jan":            { style: ["Partisan"],                            solveType: ["Remoteness"],              misc: [] }, // TODO: tag
