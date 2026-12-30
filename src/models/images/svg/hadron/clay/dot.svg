@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg id="MoveButtonSVG" viewBox="0 0 1 1" xmlns="http://www.w3.org/2000/svg">
+<!-- Sculpted Clay Move Value dot: large and full colour on a white disc. The transparent square makes the whole cell clickable. -->
+<defs><filter id="vivid" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.7891 0 0 0 0  0 1.5625 0 0 0  0.3359 0.6484 1 0 0  0 0 0 1 0"/></filter></defs>
+<rect x="0.035" y="0.035" width="0.93" height="0.93" fill="#fff" fill-opacity="0" stroke="none" pointer-events="all"/>
+<circle cx="0.5" cy="0.5" r="0.1152" fill="#fff" fill-opacity="0.96" stroke="none"/>
+<circle cx="0.5" cy="0.5" r="0.09" stroke="none" filter="url(#vivid)"/>
+</svg>

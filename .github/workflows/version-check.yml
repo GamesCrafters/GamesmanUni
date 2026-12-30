@@ -1,0 +1,30 @@
+# Fails a PR into main unless its title is "vX.Y.Z: ..." and package.json is
+# bumped to that X.Y.Z, above main's version. See .github/scripts/check-version.js.
+#
+# Free: this repository is public, so GitHub-hosted runners cost nothing. It uses
+# only actions/checkout and the Node already installed on the runner.
+name: "Version Check"
+
+on:
+    pull_request:
+        branches: [main]
+        types: [opened, edited, synchronize, reopened]
+
+permissions:
+    contents: read
+
+jobs:
+    version-check:
+        name: version-check
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+
+            - name: Check PR title and package.json version
+              env:
+                  PR_TITLE: ${{ github.event.pull_request.title }}
+                  BASE_SHA: ${{ github.event.pull_request.base.sha }}
+              run: node .github/scripts/check-version.js
