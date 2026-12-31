@@ -15,6 +15,7 @@
         { path: "/games", name: "GamesAndPuzzles", key: "nav.games" },
         { path: "/about", name: "About", key: "nav.about" },
         { path: "/updates", name: "Updates", key: "nav.updates" },
+        { path: "/status", name: "Status", key: "nav.status" },
     ];
 </script>
 
