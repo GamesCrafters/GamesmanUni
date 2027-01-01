@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onitama 4x4 board: 4 columns, 4 rows, temples in column c, card slots on the right. -->
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 48">
+  <rect x="48" width="36" height="16" fill="#f7dcdc"/>
+  <rect x="48" y="32" width="36" height="16" fill="#dce6f7"/>
+  <g stroke="#555" stroke-width="0.3">
+    <rect x="0" y="0" width="12" height="12" fill="#f3ead8"/>
+    <rect x="12" y="0" width="12" height="12" fill="#f3ead8"/>
+    <rect x="24" y="0" width="12" height="12" fill="#f0c8c8"/>
+    <rect x="36" y="0" width="12" height="12" fill="#f3ead8"/>
+    <rect x="0" y="12" width="12" height="12" fill="#f3ead8"/>
+    <rect x="12" y="12" width="12" height="12" fill="#f3ead8"/>
+    <rect x="24" y="12" width="12" height="12" fill="#f3ead8"/>
+    <rect x="36" y="12" width="12" height="12" fill="#f3ead8"/>
+    <rect x="0" y="24" width="12" height="12" fill="#f3ead8"/>
+    <rect x="12" y="24" width="12" height="12" fill="#f3ead8"/>
+    <rect x="24" y="24" width="12" height="12" fill="#f3ead8"/>
+    <rect x="36" y="24" width="12" height="12" fill="#f3ead8"/>
+    <rect x="0" y="36" width="12" height="12" fill="#f3ead8"/>
+    <rect x="12" y="36" width="12" height="12" fill="#f3ead8"/>
+    <rect x="24" y="36" width="12" height="12" fill="#c8d7f0"/>
+    <rect x="36" y="36" width="12" height="12" fill="#f3ead8"/>
+  </g>
+  <g fill="none" stroke="#999" stroke-width="0.25" stroke-dasharray="0.8 0.6">
+    <rect x="52" y="2" width="12" height="12" rx="1"/>
+    <rect x="68" y="2" width="12" height="12" rx="1"/>
+    <rect x="52" y="18" width="12" height="12" rx="1"/>
+    <rect x="68" y="18" width="12" height="12" rx="1"/>
+    <rect x="52" y="34" width="12" height="12" rx="1"/>
+    <rect x="68" y="34" width="12" height="12" rx="1"/>
+  </g>
+</svg>
