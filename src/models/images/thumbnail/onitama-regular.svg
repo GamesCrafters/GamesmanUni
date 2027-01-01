@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onitama 3x4 thumbnail: red pieces on top, blue pieces on the bottom. -->
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+    <g stroke="#555" stroke-width="0.4">
+        <rect x="4.5" y="0" width="9" height="9" fill="#f3ead8"/>
+        <rect x="13.5" y="0" width="9" height="9" fill="#f0c8c8"/>
+        <rect x="22.5" y="0" width="9" height="9" fill="#f3ead8"/>
+        <rect x="4.5" y="9" width="9" height="9" fill="#f3ead8"/>
+        <rect x="13.5" y="9" width="9" height="9" fill="#f3ead8"/>
+        <rect x="22.5" y="9" width="9" height="9" fill="#f3ead8"/>
+        <rect x="4.5" y="18" width="9" height="9" fill="#f3ead8"/>
+        <rect x="13.5" y="18" width="9" height="9" fill="#f3ead8"/>
+        <rect x="22.5" y="18" width="9" height="9" fill="#f3ead8"/>
+        <rect x="4.5" y="27" width="9" height="9" fill="#f3ead8"/>
+        <rect x="13.5" y="27" width="9" height="9" fill="#c8d7f0"/>
+        <rect x="22.5" y="27" width="9" height="9" fill="#f3ead8"/>
+    </g>
+    <g stroke="#000" stroke-width="0.4">
+        <circle cx="9" cy="4.5" r="2.4" fill="#e04848"/>
+        <circle cx="18" cy="4.5" r="3.4" fill="#e04848"/>
+        <circle cx="27" cy="4.5" r="2.4" fill="#e04848"/>
+        <circle cx="9" cy="31.5" r="2.4" fill="#3b6fd8"/>
+        <circle cx="18" cy="31.5" r="3.4" fill="#3b6fd8"/>
+        <circle cx="27" cy="31.5" r="2.4" fill="#3b6fd8"/>
+    </g>
+</svg>

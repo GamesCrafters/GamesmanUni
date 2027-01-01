@@ -101,6 +101,7 @@ export const gameTags: Record<string, { style: string[]; solveType: string[]; mi
     "notakto":        { style: ["Dartboard", "Impartial"],              solveType: ["Remoteness", "Mex"],       misc: ["Educational"] },
     "nutictactoe":    { style: ["Dartboard", "Partisan"],               solveType: ["Remoteness"],              misc: [] },
     "oddoreven":      { style: ["Impartial"],                           solveType: ["Remoteness"],              misc: ["Educational"] },
+    "onitama":        { style: ["Chasing", "Partisan"],                 solveType: ["Remoteness"],              misc: [] },
     "orbito":         { style: ["Majority Control", "Partisan"],        solveType: ["Remoteness"],              misc: [] },
     "ponghauki":      { style: ["Chasing", "Partisan"],                 solveType: ["Remoteness", "Draw Analysis"], misc: [] },
     "quarto":         { style: ["Dartboard", "Partisan"],               solveType: ["Remoteness"],              misc: [] },
